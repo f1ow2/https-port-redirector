@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "HTTPS 端口自动跳转",
+  "version": "1.0.0",
+  "description": "访问指定网站时，自动把 HTTPS 默认端口 443 转为 8443，支持自定义端口。",
+  "minimum_chrome_version": "101",
+  "permissions": ["storage", "activeTab", "declarativeNetRequestWithHostAccess"],
+  "optional_host_permissions": ["https://*/*"],
+  "background": {"service_worker": "background.js", "type": "module"},
+  "action": {"default_title": "HTTPS 端口自动跳转", "default_popup": "popup.html"},
+  "icons": {"16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png"}
+}

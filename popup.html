@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTTPS 端口自动跳转</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="symbol" aria-hidden="true">⇄</div>
+    <div><h1>端口自动跳转</h1><p>指定网站 · HTTPS</p></div>
+    <label class="switch" title="启用自动跳转">
+      <input id="enabled" type="checkbox" aria-label="启用自动跳转" form="settings-form">
+      <span></span>
+    </label>
+  </header>
+  <main>
+    <form id="settings-form">
+      <div class="port-row">
+        <label>原端口<input id="source-port" type="number" min="1" max="65535" required value="443"></label>
+        <span aria-hidden="true">→</span>
+        <label>目标端口<input id="target-port" type="number" min="1" max="65535" required value="8443"></label>
+      </div>
+      <div class="site-card">
+        <span class="eyebrow">当前网站</span>
+        <strong id="current-domain">正在读取…</strong>
+        <button id="add-current" type="button" disabled>添加当前网站并跳转</button>
+      </div>
+      <label class="domains-label" for="domains">自动跳转的域名</label>
+      <textarea id="domains" rows="4" spellcheck="false" placeholder="example.com&#10;app.example.com"></textarea>
+      <p class="hint">每行一个域名，也可粘贴完整网址。子域名请单独添加。</p>
+      <div class="preview"><span>转换预览</span><code id="preview">https://example.com:8443/</code></div>
+      <button id="save" class="primary" type="submit">保存设置</button>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+  <footer>目标网站需要提供对应端口的 HTTPS 服务。</footer>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
