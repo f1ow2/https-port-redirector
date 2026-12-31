@@ -44,5 +44,3 @@ https://example.com/path?a=1#section
 ## 在线测试网站推荐
 
 - [ip.bieringer.net](https://ip.bieringer.net/)
-
-- [Outgoing port tester](http://portquiz.net/)
